@@ -18,6 +18,7 @@ SERIAL_PORT_SELECTOR_INTEGRATIONS = [
     "neopool",
     "russound_rio",
     "samsung_exlink",
+    "smart_technologies",
     "sofar",
     "solaredge_modbus",
     "sony_tv_rs232",
