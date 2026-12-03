@@ -30,7 +30,7 @@ from . import setup_pjlink_entry
 
 
 async def test_offline_initialization(
-    mock_pjlink: MagicMock, hass: HomeAssistant
+    hass: HomeAssistant, mock_pjlink: MagicMock
 ) -> None:
     """Test initialization of a device that is offline."""
 
@@ -43,7 +43,7 @@ async def test_offline_initialization(
 
 
 async def test_not_ready_initialization(
-    mock_pjlink: MagicMock, hass: HomeAssistant
+    hass: HomeAssistant, mock_pjlink: MagicMock
 ) -> None:
     """Test initialization when the projector is not ready."""
 
@@ -56,7 +56,7 @@ async def test_not_ready_initialization(
 
 
 async def test_not_ready_recovers_availability(
-    mock_pjlink: MagicMock, hass: HomeAssistant
+    hass: HomeAssistant, mock_pjlink: MagicMock
 ) -> None:
     """Test not-ready response makes an unavailable projector available."""
 
@@ -87,8 +87,8 @@ async def test_not_ready_recovers_availability(
     ],
 )
 async def test_source_list_error_does_not_make_projector_unavailable(
-    mock_pjlink: MagicMock,
     hass: HomeAssistant,
+    mock_pjlink: MagicMock,
     caplog: pytest.LogCaptureFixture,
     error: type[Exception],
 ) -> None:
@@ -127,7 +127,7 @@ async def test_source_list_error_does_not_make_projector_unavailable(
     ]
 
 
-async def test_initialization(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
+async def test_initialization(hass: HomeAssistant, mock_pjlink: MagicMock) -> None:
     """Test a device that is available."""
 
     await setup_pjlink_entry(hass)
@@ -148,8 +148,8 @@ async def test_initialization(mock_pjlink: MagicMock, hass: HomeAssistant) -> No
     ],
 )
 async def test_on_state_init(
-    mock_pjlink: MagicMock,
     hass: HomeAssistant,
+    mock_pjlink: MagicMock,
     power_state: Power.State,
     source: str | None,
 ) -> None:
@@ -173,8 +173,8 @@ async def test_on_state_init(
     ],
 )
 async def test_not_ready_detail_query_keeps_projector_on(
-    mock_pjlink: MagicMock,
     hass: HomeAssistant,
+    mock_pjlink: MagicMock,
     power_state: Power.State,
     expected_mute_status_calls: int,
 ) -> None:
@@ -190,7 +190,7 @@ async def test_not_ready_detail_query_keeps_projector_on(
     assert mock_pjlink.mute.status.await_count == expected_mute_status_calls
 
 
-async def test_update_unavailable(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
+async def test_update_unavailable(hass: HomeAssistant, mock_pjlink: MagicMock) -> None:
     """Test update to a device that is unavailable."""
 
     await setup_pjlink_entry(hass)
@@ -216,8 +216,8 @@ async def test_update_unavailable(mock_pjlink: MagicMock, hass: HomeAssistant) -
     ],
 )
 async def test_update_error_sets_unavailable(
-    mock_pjlink: MagicMock,
     hass: HomeAssistant,
+    mock_pjlink: MagicMock,
     caplog: pytest.LogCaptureFixture,
     error: type[Exception],
 ) -> None:
@@ -239,7 +239,7 @@ async def test_update_error_sets_unavailable(
     assert error.__name__ in caplog.text
 
 
-async def test_unavailable_time(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
+async def test_unavailable_time(hass: HomeAssistant, mock_pjlink: MagicMock) -> None:
     """Test unavailable time projector error."""
 
     mock_pjlink.power.get.return_value = Power.State.ON
@@ -261,7 +261,7 @@ async def test_unavailable_time(mock_pjlink: MagicMock, hass: HomeAssistant) -> 
     assert "is_volume_muted" not in state.attributes
 
 
-async def test_turn_off(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
+async def test_turn_off(hass: HomeAssistant, mock_pjlink: MagicMock) -> None:
     """Test turning off beamer."""
 
     await setup_pjlink_entry(hass)
@@ -276,7 +276,7 @@ async def test_turn_off(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
     mock_pjlink.power.turn_off.assert_awaited()
 
 
-async def test_turn_on(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
+async def test_turn_on(hass: HomeAssistant, mock_pjlink: MagicMock) -> None:
     """Test turning on beamer."""
 
     await setup_pjlink_entry(hass)
@@ -291,7 +291,7 @@ async def test_turn_on(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
     mock_pjlink.power.turn_on.assert_awaited()
 
 
-async def test_mute(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
+async def test_mute(hass: HomeAssistant, mock_pjlink: MagicMock) -> None:
     """Test muting beamer."""
 
     await setup_pjlink_entry(hass)
@@ -306,7 +306,7 @@ async def test_mute(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
     mock_pjlink.mute.audio.assert_awaited_with(True)
 
 
-async def test_unmute(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
+async def test_unmute(hass: HomeAssistant, mock_pjlink: MagicMock) -> None:
     """Test unmuting beamer."""
 
     await setup_pjlink_entry(hass)
@@ -321,7 +321,7 @@ async def test_unmute(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
     mock_pjlink.mute.audio.assert_awaited_with(False)
 
 
-async def test_select_source(mock_pjlink: MagicMock, hass: HomeAssistant) -> None:
+async def test_select_source(hass: HomeAssistant, mock_pjlink: MagicMock) -> None:
     """Test selecting source."""
 
     mock_pjlink.power.get.return_value = Power.State.ON
@@ -355,8 +355,8 @@ _ERROR = PJLinkProjectorError("projector error")
     ],
 )
 async def test_service_command_error_is_home_assistant_error(
-    mock_pjlink: MagicMock,
     hass: HomeAssistant,
+    mock_pjlink: MagicMock,
     service: str,
     service_data: dict[str, Any],
     method_name: str,
@@ -378,8 +378,7 @@ async def test_service_command_error_is_home_assistant_error(
 
 
 async def test_service_error_when_projector_unreachable_is_home_assistant_error(
-    mock_pjlink: MagicMock,
-    hass: HomeAssistant,
+    hass: HomeAssistant, mock_pjlink: MagicMock
 ) -> None:
     """A command on an unreachable projector surfaces as HomeAssistantError."""
 
